@@ -1,195 +1,236 @@
 # Salon Experiment & Causal Analysis
 
-## Overview
+> A reproducible **synthetic-data** project demonstrating appointment data
+> preparation, randomized experiment analysis, exploratory CUPED adjustment,
+> and a cautious review of a historical Difference-in-Differences design.
 
-This project develops a synthetic, reproducible workflow for evaluating a
-fictional salon appointment-reminder intervention. It covers workspace
-auditing, synthetic data generation, cleaning, exploratory analysis,
-randomized A/B experiment estimation, Difference-in-Differences (DiD)
-analysis, and a small exploratory CUPED sensitivity.
+**Important:** Every dataset, chart, estimate, and finding in this repository is
+synthetic. Nothing here is evidence about real salons, customers, or business
+performance.
 
-The project is designed to demonstrate statistical-analysis and
-reproducibility practices in a portfolio or academic setting. It does **not**
-provide evidence about any real salon, customer, outlet, or geographic market.
+## Project overview
 
-## Important Synthetic-Data Notice
+This project evaluates a fictional appointment-reminder intervention using
+synthetic salon appointment records. It follows the analysis from data
+generation and validation through cleaning, exploratory analysis, a
+customer-randomized A/B comparison, an exploratory CUPED adjustment, and a
+separate historical outlet-month DiD analysis.
 
-**All datasets, estimates, charts, and findings in this project are
-synthetic.** The source records were generated for development, testing,
-methodology review, and demonstration purposes.
+The work emphasizes explicit analysis populations, reproducible methods,
+customer-level uncertainty for repeated appointments, cancellation and revenue
+guardrails, and appropriate limits on causal interpretation.
 
-No estimate should be interpreted as real-world salon performance or real
-customer behavior. The final recommendation is a methodological decision
-based on the synthetic analysis, not a business instruction for an operating
-company.
+## Business problem
 
-## Problem Statement
+Missed appointments can disrupt scheduling and revenue. A salon might consider
+appointment reminders to reduce no-shows, but a useful evaluation must also
+check for unintended effects, including cancellations, and avoid treating
+historical comparisons as causal proof when the assignment design cannot
+support that conclusion.
 
-The fictional study considers a reminder intervention for salon appointments.
-The study asks:
+This fictional case asks whether a reminder intervention is associated with a
+change in no-shows, cancellations, and revenue per valid visit, and whether
+historical or pre-period data can add credible evidence or precision.
 
-- Does the reminder change the no-show rate?
-- Does it affect appointment cancellations?
-- Does it affect revenue per valid visit?
-- How stable are these estimates across segments?
-- What can be learned from a separate regional historical panel?
-- Does a limited historical booking-count covariate improve precision?
+## Objectives
 
-The project emphasizes transparent population definitions, uncertainty,
-guardrails, synthetic-data safeguards, and the distinction between observed
-association and reliable causal inference.
+- Generate and validate reproducible, intentionally imperfect synthetic data.
+- Clean records transparently while preserving ambiguous and invalid values
+  for audit rather than silently correcting them.
+- Estimate appointment-weighted A/B outcomes with customer-clustered
+  uncertainty.
+- Assess cancellation and revenue guardrails alongside the primary outcome.
+- Explore customer-level CUPED adjustment using pre-assignment booking history.
+- Examine a separate historical panel while distinguishing descriptive
+  associations from reliable treatment-level causal evidence.
+- Document a conservative decision and the limitations behind it.
 
-## Project Objectives
+## Dataset and synthetic-data notice
 
-1. Document the initial workspace and available data.
-2. Generate reproducible synthetic data with intentional quality issues.
-3. Clean and audit the synthetic records without silently correcting ambiguity.
-4. Estimate an appointment-weighted A/B no-show effect with customer-clustered
-   uncertainty.
-5. Assess cancellation and revenue guardrails.
-6. Examine exploratory segment patterns without making multiplicity-adjusted
-   segment claims.
-7. Analyze a historical outlet-month panel while clearly separating descriptive
-   estimates from treatment-level causal evidence.
-8. Test whether a sparse booking-count covariate provides meaningful CUPED
-   variance reduction.
-9. Publish a reproducible, clearly qualified analysis package.
+The data were generated for development, testing, and methodology
+demonstration; they are not observed business records. The generator uses seed
+`20261115`. The [synthetic-truth metadata](data/metadata/synthetic_truth.json)
+documents how the data were generated and which quality issues were
+deliberately introduced. **Do not use it to calculate observed experiment
+outcomes or claim observed estimates equal hidden effects.** The observed A/B
+and DiD analyses do not use it.
 
-## Methodology and Workflow
+The synthetic inputs include appointments, outlets, stylists, services, product
+sales, customer-level experiment assignments, and a separate historical
+outlet-month panel. The appointment data contain 300,000 rows before cleaning,
+including 300 exact duplicate records. Other intentionally introduced issues
+include unidentified walk-ins, missing and invalid values, and inconsistent
+service labels. See the [synthetic data quality
+report](reports/SYNTHETIC_DATA_QUALITY_REPORT.md) and [data
+dictionary](reports/SYNTHETIC_DATA_DICTIONARY.md) for definitions and counts.
 
-### Phase 1 — Workspace Audit
+The A/B analysis uses 2025 appointments for identified, assigned customers at
+valid outlets: **274,422 eligible appointments from 99,979 customers**. The
+separate DiD panel contains **792 outlet-month observations across 22 outlets
+and 36 months**.
 
-Phase 1 inspected the workspace and established project setup, data-audit
-utilities, requirements, and reporting conventions. The initial workspace had
-no supported source CSV or Excel data.
+## Technology stack
 
-The historical outputs
-[reports/dataset_inventory.csv](reports/dataset_inventory.csv) and
-[reports/data_audit_public.json](reports/data_audit_public.json) describe that **initial
-empty workspace**: the audit found zero supported raw files and zero tables.
-They are historical Phase 1 records, not an inventory of the final synthetic
-dataset. The original local `reports/data_audit.json` is preserved but ignored
-by Git because it contains machine-specific path metadata; use the public copy
-for publication.
+| Area | Tools |
+|---|---|
+| Data preparation and analysis | Python 3, pandas, NumPy |
+| Statistical analysis | SciPy, Statsmodels, scikit-learn |
+| Charts | Matplotlib, Seaborn |
+| Notebooks | Jupyter, nbformat |
+| Excel input support | openpyxl |
 
-### Phase 2 — Synthetic Data Generation
+Dependencies are listed in [requirements.txt](requirements.txt).
 
-Phase 2 introduced reproducible fictional data for development and testing.
-The fixed generation seed is `20261115`.
+## Analysis and results
 
-The generated tables include:
+### A/B test: randomized appointment reminder
 
-- Appointments
-- Outlets
-- Stylists
-- Services
-- Product sales
-- Customer-level randomized experiment assignments
-- A separate historical outlet-month DiD panel
+Customer assignment is balanced at 50,000 control and 50,000 treatment
+customers. The eligible 2025 outcome population contains 135,725 control and
+138,697 treatment appointments. The primary no-show estimand is the
+appointment-weighted no-show rate in each arm, with the treatment-minus-control
+difference reported in percentage points.
 
-The synthetic truth file
-[data/metadata/synthetic_truth.json](data/metadata/synthetic_truth.json)
-documents generation mechanisms and intentionally injected quality issues.
+Uncertainty is estimated using a **5,000-resample customer-clustered percentile
+bootstrap** (seed `20261119`). Each bootstrap draw samples customers and keeps
+all their eligible appointment rows together, reflecting the customer-level
+randomization and repeated appointments.
 
-**Synthetic truth metadata must never be used to calculate observed
-experiment outcomes or to claim that an observed estimate equals a hidden
-effect.** The A/B and DiD observed-analysis scripts do not use it.
+| Outcome | Control | Treatment | Treatment minus control (95% customer-bootstrap CI) |
+|---|---:|---:|---:|
+| No-show rate | 11.6206% | 9.1509% | **-2.4697 pp** ([-2.6972, -2.2383]) |
+| Cancellation rate | 8.3271% | 8.6426% | **+0.3154 pp** ([+0.1053, +0.5277]) |
+| Revenue per valid visit | 1,106.37 | 1,154.96 | **+48.58** ([+39.43, +57.78]) |
 
-### Phase 3A — Data Cleaning and EDA
+![Appointment-weighted observed no-show rates by randomized group](reports/charts/13_ab_no_show_rates.png)
 
-The cleaning workflow preserves missing, invalid, negative, and unidentified
-values unless a documented duplicate rule applies.
+**Cancellation guardrail warning:** The cancellation rate increased by 0.3154
+percentage points, and its customer-clustered 95% confidence interval is above
+zero. This is an adverse guardrail and prevents a GO recommendation, despite
+the favorable no-show estimate. Revenue per valid visit excludes missing and
+negative revenue; zero revenue is included.
 
-Key cleaning decisions include:
+Segment estimates are exploratory and are not adjusted for multiple
+comparisons. The repeat appointment rate is descriptive occurrence information,
+not evidence of causal customer retention. See the [A/B analysis
+report](reports/AB_TEST_ANALYSIS_REPORT.md) for population definitions,
+exclusions, and detailed results.
 
-- Removing 300 extra exact duplicate appointment occurrences
-- Preserving missing and invalid identifiers
-- Preserving missing and negative revenue
-- Adding explicit audit flags rather than silently recoding ambiguous outcomes
-- Standardizing service display names without changing appointment counts
-- Retaining a conservative cancellation review population
+### Difference-in-Differences (DiD): historical panel
 
-Phase 3A produced cleaned processed datasets, 12 descriptive charts, and
-executed EDA notebook output.
+The separate monthly panel covers January 2023 through December 2025, with 24
+pre-intervention months and 12 post-intervention months. The primary
+specification includes outlet and month fixed effects and a
+treatment-by-post interaction.
 
-### Phase 3B — A/B Experiment Analysis
+| Analysis | Estimate | Conventional outlet-clustered 95% CI |
+|---|---:|---:|
+| No-show rate, unweighted | -1.446 pp | [-1.930, -0.962] pp |
+| No-show rate, appointment-weighted sensitivity | -1.414 pp | [-1.895, -0.933] pp |
+| Revenue per visit | -33.84 | [-65.99, -1.69] |
 
-The customer-randomized synthetic A/B population uses:
+![Synthetic historical outlet-month no-show trends](reports/charts/19_did_no_show_trends.png)
 
-- Identified customers
-- Assigned control or treatment status
-- Valid outlets
-- Calendar year 2025, from `2025-01-01` inclusive to `2026-01-01` exclusive
+These are **descriptive/associational estimates, not proven causal effects**.
+Treatment is assigned at the region-group level, with only **one treated and
+one comparison region**. The 22 outlets are nested observations, not 22
+independent treatment assignments; outlet clustering does not repair this
+design limitation. The pre-treatment differential trend checks are concerning
+(p = 0.0556 unweighted; p = 0.0515 appointment-weighted), and the event-study
+does not establish that the required parallel-trends assumption holds.
+Outlet-level wild-cluster-bootstrap results are sensitivity calculations only:
+they do not reproduce the region-level assignment mechanism.
 
-The primary no-show estimand is appointment-weighted:
+![Synthetic no-show event-study estimates](reports/charts/22_did_event_study.png)
+
+The event-study is diagnostic, not proof of parallel trends or a causal
+intervention effect. See the [DiD analysis report](reports/DID_ANALYSIS_REPORT.md)
+for the specification, diagnostics, and inference limitations.
+
+### Exploratory CUPED analysis
+
+CUPED uses a customer-level covariate: the count of appointment records booked
+before `2024-12-01`. The analysis uses mean imputation plus a missing-history
+indicator and does not use January 2025 outcomes as baseline information.
+Only **1,618 of 99,979 eligible customers (1.618%)** have booking history.
+
+| Method | Estimate | 95% customer-clustered bootstrap CI |
+|---|---:|---:|
+| Primary unadjusted A/B | -2.469673 pp | [-2.697185, -2.238347] pp |
+| Exploratory booking-count CUPED | -2.469607 pp | [-2.697000, -2.238200] pp |
+
+The bootstrap variance reduction is approximately **0.013%**. The intervals
+are effectively identical; this sparse covariate provides no confirmed
+meaningful precision improvement. CUPED is exploratory and does not replace
+the unadjusted primary result. Details are included in the [A/B analysis
+report](reports/AB_TEST_ANALYSIS_REPORT.md).
+
+## Key findings and recommendation
+
+1. In the synthetic randomized experiment, the treatment group has a lower
+   observed no-show rate, with a customer-clustered interval below zero.
+2. The cancellation rate also increases, and its interval is above zero. This
+   adverse guardrail must not be overlooked.
+3. Revenue per valid visit is higher in the treatment group in this synthetic
+   analysis, with missing and negative revenue excluded.
+4. The CUPED adjustment changes the no-show estimate negligibly and does not
+   produce meaningful variance reduction.
+5. The historical DiD estimates are not reliable treatment-level causal
+   evidence because there are only two region-level assignment units and
+   pre-trend diagnostics are concerning.
+
+### Decision: **NO-GO for immediate rollout**
+
+Do not recommend rollout based on these results. The A/B cancellation increase
+is an adverse guardrail; the DiD design cannot support reliable causal
+inference; and all data and estimates are synthetic, not evidence about an
+operating salon. A follow-up evaluation would need prespecified cancellation
+thresholds and stopping rules, plus a credible design with more independently
+assigned regions or another defensible identification strategy. This is a
+methodological conclusion about the synthetic project, not business advice for
+a real organization.
+
+The [final decision memo](reports/FINAL_DECISION_MEMO.md) summarizes the
+evidence and recommendation.
+
+## Limitations
+
+- **Synthetic evidence only:** generated rates and effects are not empirical
+  business outcomes and do not establish real-world effectiveness.
+- **DiD assignment design:** one treated and one comparison region do not
+  provide enough independent assignment units for reliable treatment-level
+  inference; pre-trend evidence is also concerning.
+- **CUPED coverage:** booking history is available for only 1.618% of eligible
+  customers, and the measured variance reduction is negligible.
+- **Exploratory segments:** segment estimates are not multiplicity-adjusted.
+- **Revenue population:** missing and negative revenue are excluded rather than
+  imputed; the reported estimand is revenue per valid visit.
+- **Repeat appointments:** the metric describes appointment occurrence and
+  does not measure causal retention.
+- The power calculation is a simplified normal approximation, not a definitive
+  confirmatory power claim.
+
+## Project structure
 
 ```text
-No-show appointments in arm / all eligible appointments in arm
+.
+|-- data/
+|   |-- metadata/       # Synthetic-generation metadata
+|   |-- raw/            # Generated source tables
+|   `-- processed/      # Cleaned tables and data-quality audits
+|-- notebooks/          # Cleaning/EDA, A/B, and DiD notebooks
+|-- reports/            # Analysis reports, result files, and charts/
+|-- src/                # Generation, validation, cleaning, and analysis scripts
+|-- requirements.txt
+`-- README.md
 ```
 
-The customer identifier is the bootstrap resampling cluster. Customer IDs are
-resampled with all of their eligible appointments retained. The primary
-uncertainty estimate uses 5,000 resamples with seed `20261119`.
+The local `.venv/` environment, when present, is excluded from version control.
 
-Segment estimates are exploratory and are not multiplicity-adjusted.
+## How to run
 
-### Phase 4 — Difference-in-Differences
-
-The historical panel contains 792 outlet-month rows from 22 outlets and
-36 months.
-
-Treatment was assigned at the `region_group` level:
-
-- 1 treated region containing 11 outlets
-- 1 comparison region containing 11 outlets
-- 2 independent treatment-assignment units total
-
-The 22 outlets are nested observations within those two regions. They are not
-22 independent treatment assignments. Outlet clustering accounts for some
-dependence within outlets, but it does not replace treatment-level assignment
-inference. Region-level clustering would involve only two clusters.
-
-The Phase 4 sensitivity work includes outlet-clustered regression, pre-trend
-checks, event-study estimates, placebo checks, leave-one-out estimates, and
-wild-cluster-bootstrap sensitivities. These bootstrap calculations cannot
-reproduce the regional assignment mechanism and remain sensitivity-only.
-
-### Phase 5 — Exploratory CUPED Analysis
-
-The exploratory CUPED covariate is the count of a customer's appointment
-records with `booking_date` before `2024-12-01`. Missing historical coverage
-is represented with mean imputation and a missing-history indicator.
-
-This adjustment does not replace the Phase 3B unadjusted primary no-show
-analysis. January 2025 outcomes are not used as baseline covariates.
-
-## Technology Stack
-
-- Python 3
-- pandas
-- NumPy
-- SciPy
-- Statsmodels
-- scikit-learn
-- Matplotlib
-- Seaborn
-- Jupyter and nbformat
-- openpyxl
-
-All dependencies are declared in
-[requirements.txt](requirements.txt).
-
-## Environment Setup
-
-The project virtual environment is named `venv/` in the workspace.
-
-Windows PowerShell setup using the existing environment:
-
-```powershell
-.\venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-For a fresh environment:
+The commands below use Windows PowerShell. From the project root, create a
+virtual environment and install the declared dependencies:
 
 ```powershell
 py -3 -m venv .venv
@@ -198,335 +239,66 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-## Project Structure
-
-```text
-.
-|-- README.md
-|-- requirements.txt
-|-- .gitignore
-|-- data/
-|   |-- metadata/
-|   |   `-- synthetic_truth.json
-|   |-- raw/
-|   |   |-- appointments.csv
-|   |   |-- experiment_assignments.csv
-|   |   |-- historical_did.csv
-|   |   |-- outlets.csv
-|   |   |-- product_sales.csv
-|   |   |-- services.csv
-|   |   `-- stylists.csv
-|   `-- processed/
-|       |-- appointments_clean.csv
-|       |-- cleaning_decisions.csv
-|       |-- cleaning_summary.json
-|       |-- duplicate_appointment_audit.csv
-|       |-- experiment_assignments_clean.csv
-|       |-- historical_did_clean.csv
-|       |-- outlets_clean.csv
-|       |-- product_sales_clean.csv
-|       |-- services_clean.csv
-|       `-- stylists_clean.csv
-|-- notebooks/
-|   |-- 01_Data_Cleaning_EDA.ipynb
-|   |-- 02_AB_Test_Analysis.ipynb
-|   `-- 03_DiD_Analysis.ipynb
-|-- reports/
-|   |-- AB_TEST_ANALYSIS_REPORT.md
-|   |-- DATA_CLEANING_REPORT.md
-|   |-- DID_ANALYSIS_REPORT.md
-|   |-- EDA_REPORT.md
-|   |-- FINAL_DECISION_MEMO.md
-|   |-- PHASE_1_PROGRESS_REPORT.md
-|   |-- PHASE_2_PROGRESS_REPORT.md
-|   |-- PHASE_3A_PROGRESS_REPORT.md
-|   |-- PHASE_3A_REVIEW_REPORT.md
-|   |-- PHASE_3B_PROGRESS_REPORT.md
-|   |-- PHASE_3B_REVIEW_REPORT.md
-|   |-- PHASE_4_PROGRESS_REPORT.md
-|   |-- PHASE_4_REVIEW_REPORT.md
-|   |-- PHASE_4_FINAL_INDEPENDENT_AUDIT.md
-|   |-- PHASE_5_PROGRESS_REPORT.md
-|   |-- PHASE_5_REVIEW_REPORT.md
-|   |-- SYNTHETIC_DATA_DICTIONARY.md
-|   |-- SYNTHETIC_DATA_QUALITY_REPORT.md
-|   |-- ab_test_results.json
-|   |-- ab_test_baseline_balance.csv
-|   |-- ab_test_segment_results.csv
-|   |-- did_results.json
-|   |-- did_wild_cluster_bootstrap.json
-|   |-- did_monthly_group_averages.csv
-|   |-- did_event_study.csv
-|   |-- did_leave_one_out.csv
-|   |-- data_audit_public.json
-|   |-- dataset_inventory.csv
-|   `-- charts/
-|-- src/
-|   |-- data_audit.py
-|   |-- generate_synthetic_data.py
-|   |-- validate_synthetic_data.py
-|   |-- clean_data.py
-|   |-- build_eda_notebook.py
-|   |-- ab_test_analysis.py
-|   `-- did_analysis.py
-`-- venv/
-```
-
-The virtual environment is an existing local development environment and is
-excluded by `.gitignore`.
-
-## Regenerate Synthetic Data and Validate
-
-From the project root:
+### Optional: run the workspace audit
 
 ```powershell
-.\venv\Scripts\python.exe .\src\generate_synthetic_data.py
-.\venv\Scripts\python.exe .\src\validate_synthetic_data.py
+python .\src\data_audit.py
 ```
 
-The generator has a fixed default seed of `20261115`. The validation script
-checks schemas, row counts, keys, allocation, quality issues, and
-deterministic reproducibility.
+Running this command overwrites [reports/dataset_inventory.csv](reports/dataset_inventory.csv)
+and [reports/data_audit_public.json](reports/data_audit_public.json). These
+files currently preserve the historical empty-workspace audit; running the
+command replaces that historical inventory with a current audit of the
+synthetic raw data.
 
-The generator overwrites its named outputs. The validator verifies the fixed
-seed and project outputs; it also compares a temporary second generation
-without changing the project data.
-
-Do not use
-[data/metadata/synthetic_truth.json](data/metadata/synthetic_truth.json) to
-calculate or infer observed effects.
-
-## Run the Workspace Audit
-
-The historical read-only audit utility can be run with:
+Run the reproducible generation and validation workflow:
 
 ```powershell
-.\venv\Scripts\python.exe .\src\data_audit.py
+python .\src\generate_synthetic_data.py
+python .\src\validate_synthetic_data.py
 ```
 
-This utility inventories supported CSV, XLSX, and XLSM files under `data/raw/`
-and writes `reports/dataset_inventory.csv` and the privacy-safe
-`reports/data_audit_public.json`. The audit stores a project-relative data
-directory, or a neutral placeholder for data outside the project. It does not
-overwrite the preserved local `reports/data_audit.json`. It does overwrite the
-two generated report files above; running it now replaces the historical
-empty-workspace inventory with a current audit of the synthetic raw data. This
-is not the synthetic-dataset validation workflow.
-
-## Run the Cleaning and EDA Workflow
+Then clean the data and run the analyses:
 
 ```powershell
-.\venv\Scripts\python.exe .\src\clean_data.py
-.\venv\Scripts\python.exe .\src\build_eda_notebook.py
+python .\src\clean_data.py
+python .\src\build_eda_notebook.py
+python .\src\ab_test_analysis.py --bootstrap-samples 5000
+python .\src\did_analysis.py
 ```
 
-The cleaning script writes cleaned and audit outputs under `data/processed/`
-and EDA outputs under `reports/`.
-
-The executed notebook is
-[notebooks/01_Data_Cleaning_EDA.ipynb](notebooks/01_Data_Cleaning_EDA.ipynb).
-
-## Run the A/B Analysis
+These scripts write generated data, reports, notebooks, and charts to the
+project directories; rerunning them may overwrite those outputs. The generator
+uses seed `20261115`; the A/B and CUPED bootstrap uses 5,000 draws and seed
+`20261119`. To explore the saved notebook outputs, launch Jupyter Lab:
 
 ```powershell
-.\venv\Scripts\python.exe .\src\ab_test_analysis.py --bootstrap-samples 5000
+python -m jupyter lab
 ```
 
-The source rewrites the A/B reports and charts for 5,000 bootstrap draws.
-
-The existing analysis notebook is
-[notebooks/02_AB_Test_Analysis.ipynb](notebooks/02_AB_Test_Analysis.ipynb).
-The notebook loads and reconciles the existing A/B JSON and CSV outputs.
-
-## Run the DiD Analysis
-
-```powershell
-.\venv\Scripts\python.exe .\src\did_analysis.py
-```
-
-This uses `data/processed/historical_did_clean.csv` and produces the DiD
-JSON and CSV sensitivity outputs under `reports/`.
-
-The existing notebook is
-[notebooks/03_DiD_Analysis.ipynb](notebooks/03_DiD_Analysis.ipynb).
-
-## Notebook Execution
-
-The notebooks contain saved executed outputs. For a new environment, open
-Jupyter in the project root:
-
-```powershell
-.\venv\Scripts\python.exe -m jupyter lab
-```
-
-Then open:
-
-- [notebooks/01_Data_Cleaning_EDA.ipynb](notebooks/01_Data_Cleaning_EDA.ipynb)
-- [notebooks/02_AB_Test_Analysis.ipynb](notebooks/02_AB_Test_Analysis.ipynb)
-- [notebooks/03_DiD_Analysis.ipynb](notebooks/03_DiD_Analysis.ipynb)
-
-If a notebook is re-executed, outputs may be rewritten. Use a clean review
-process and preserve the reviewed reports and result versions.
-
-## Key Synthetic A/B Findings
-
-These figures summarize fictional records only.
-
-| Outcome | Synthetic treatment-minus-control result |
-|---|---:|
-| No-show rate | Approximately **-2.47 percentage points** |
-| Cancellation rate | Approximately **+0.315 percentage points** |
-| Revenue per valid visit | Approximately **+48.58** |
-
-The no-show customer-clustered bootstrap 95% confidence interval is
-approximately `[-2.6972, -2.2383]` percentage points.
-
-The cancellation difference is approximately
-`[+0.1053, +0.5277]` percentage points and is treated as an adverse guardrail.
-
-The revenue-per-valid-visit difference is approximately
-`[+39.43, +57.78]`, with missing and negative revenue explicitly excluded.
-
-The no-show estimate is strong in the fictional A/B population, but the
-synthetic cancellation increase prevents an unsupported GO recommendation.
-
-## Repeat Appointment Rate
-
-The project also reports a repeat appointment rate: the percentage of eligible
-customers with at least two eligible appointments in 2025.
-
-This metric is **descriptive occurrence information** only. It does not
-establish customer retention or a causal treatment effect.
-
-## Exploratory CUPED Findings
-
-The booking-count covariate has approximately **1.618%** coverage among
-eligible synthetic customers.
-
-The exploratory CUPED result:
-
-- Remains approximately the same as the unadjusted no-show estimate
-- Provides approximately **0.013%** bootstrap variance reduction
-- Does not provide confirmed meaningful variance reduction
-- Does not replace the Phase 3B primary unadjusted analysis
-
-The sparse covariate and negligible reduction should be interpreted cautiously.
-
-## DiD Findings and Limitations
-
-The main unweighted synthetic no-show DiD coefficient is approximately
-**-1.446 percentage points**. The appointment-weighted sensitivity is
-approximately **-1.414 percentage points**.
-
-The formal DiD design includes:
-
-- One treated region
-- One comparison region
-- 11 outlets in each region
-- Only two independent treatment-assignment units
-
-The pre-treatment differential trend diagnostics are borderline concerning,
-with p-values of approximately 0.0556 and 0.0515 for the unweighted and
-weighted specifications.
-
-Outlet-clustered confidence intervals and wild-cluster-bootstrap sensitivities
-do not establish reliable treatment-level causal effects for this design.
-The outlet-level wild-bootstrap p-values are computational sensitivities
-because they do not reproduce region-level assignment.
-
-**The DiD estimates must be presented as descriptive/associational, not as
-reliable causal evidence.**
-
-## Final Decision and Business Recommendation
-
-**Decision: NO-GO for immediate rollout.**
-
-For the synthetic A/B intervention:
-
-- The no-show estimate appears favorable.
-- The cancellation guardrail increases.
-- Revenue is higher per valid visit, but the cancellation concern remains.
-
-The appropriate next step is to investigate the cancellation increase and
-conduct a better-designed follow-up experiment with clearer guardrail rules
-and stopping thresholds.
-
-For a future DiD or regional implementation, the design would need multiple
-independently assigned treated and comparison regions or another credible
-identification strategy.
-
-This recommendation applies only to the synthetic project evidence. It does
-not represent advice for a real salon organization.
-
-## Reports and Deliverables
+## Reports and notebooks
 
 - [Final decision memo](reports/FINAL_DECISION_MEMO.md)
-- [A/B experiment report](reports/AB_TEST_ANALYSIS_REPORT.md)
-- [A/B result JSON](reports/ab_test_results.json)
-- [A/B segment results](reports/ab_test_segment_results.csv)
-- [DiD analysis report](reports/DID_ANALYSIS_REPORT.md)
-- [Primary DiD JSON](reports/did_results.json)
-- [Wild-cluster bootstrap JSON](reports/did_wild_cluster_bootstrap.json)
+- [A/B experiment analysis](reports/AB_TEST_ANALYSIS_REPORT.md)
+- [Difference-in-Differences analysis](reports/DID_ANALYSIS_REPORT.md)
 - [Data cleaning report](reports/DATA_CLEANING_REPORT.md)
-- [EDA report](reports/EDA_REPORT.md)
-- [Synthetic data dictionary](reports/SYNTHETIC_DATA_DICTIONARY.md)
+- [Exploratory data analysis report](reports/EDA_REPORT.md)
 - [Synthetic data quality report](reports/SYNTHETIC_DATA_QUALITY_REPORT.md)
-- [Phase 1 progress report](reports/PHASE_1_PROGRESS_REPORT.md)
-- [Phase 2 progress report](reports/PHASE_2_PROGRESS_REPORT.md)
-- [Phase 3A progress report](reports/PHASE_3A_PROGRESS_REPORT.md)
-- [Phase 3A review report](reports/PHASE_3A_REVIEW_REPORT.md)
-- [Phase 3B progress report](reports/PHASE_3B_PROGRESS_REPORT.md)
-- [Phase 3B review report](reports/PHASE_3B_REVIEW_REPORT.md)
-- [Phase 4 progress report](reports/PHASE_4_PROGRESS_REPORT.md)
-- [Phase 4 review report](reports/PHASE_4_REVIEW_REPORT.md)
-- [Phase 4 final independent audit](reports/PHASE_4_FINAL_INDEPENDENT_AUDIT.md)
-- [Phase 5 progress report](reports/PHASE_5_PROGRESS_REPORT.md)
-- [Phase 5 review report](reports/PHASE_5_REVIEW_REPORT.md)
+- [Synthetic data dictionary](reports/SYNTHETIC_DATA_DICTIONARY.md)
+- [Data cleaning and EDA notebook](notebooks/01_Data_Cleaning_EDA.ipynb)
+- [A/B experiment notebook](notebooks/02_AB_Test_Analysis.ipynb)
+- [DiD analysis notebook](notebooks/03_DiD_Analysis.ipynb)
 
-## Notebooks
+## Future improvements
 
-- [Data cleaning and EDA](notebooks/01_Data_Cleaning_EDA.ipynb)
-- [A/B experiment analysis](notebooks/02_AB_Test_Analysis.ipynb)
-- [Difference-in-Differences analysis](notebooks/03_DiD_Analysis.ipynb)
-
-## Reproducibility and Limitations
-
-- The synthetic generator uses seed `20261115`.
-- The A/B and CUPED bootstrap workflow uses 5,000 draws and seed `20261119`.
-- The wild-cluster-bootstrap sensitivities use fixed seeds documented in
-  `reports/did_wild_cluster_bootstrap.json`.
-- Raw and cleaned synthetic data are separated.
-- Synthetic truth metadata is not used for observed A/B or DiD estimates.
-- Missing and negative revenue are not silently imputed or recoded.
-- Segment estimates are exploratory and not multiplicity-adjusted.
-- The repeat appointment rate is descriptive, not causal retention.
-- The A/B analysis uses a customer-clustered bootstrap and explicit 2025
-  population rules.
-- The DiD design has only two independent assignment units.
-- The data are synthetic and do not validate real operational effectiveness.
-
-Re-running an existing analysis can overwrite existing saved JSON, CSV,
-notebook, or chart outputs. Preserve or inspect reviewed outputs before
-re-executing scripts.
-
-## Academic and Portfolio Conclusion
-
-This project demonstrates a complete synthetic experimental-analysis workflow:
-workspace documentation, data generation, validation, cleaning, descriptive
-EDA, A/B estimation, exploratory CUPED, historical panel analysis, sensitivity
-checks, and a final decision memo.
-
-Its strongest portfolio contribution is methodological discipline:
-
-- Transparent denominators
-- Customer-level A/B clustering
-- Explicit revenue exclusions
-- Careful guardrail reporting
-- Synthetic-truth separation
-- Conservative DiD interpretation
-- Multiple independent review reports
-
-The conclusion is a **NO-GO** for immediate rollout in the synthetic study,
-with continued investigation of the cancellation effect and a call for a
-better-designed follow-up. These results are demonstration artifacts, not
-real business evidence.
+- Design a follow-up experiment with preregistered primary outcomes,
+  cancellation guardrails, and stopping thresholds.
+- For regional analysis, include multiple independently assigned treated and
+  comparison regions, or use another clearly justified identification
+  strategy.
+- Improve the availability and quality of pre-assignment covariates before
+  considering precision adjustments such as CUPED.
+- Prespecify segment questions and account for multiple comparisons when
+  making segment-level decisions.
+- Reassess the workflow on appropriately governed, representative real-world
+  data before drawing operational conclusions.
