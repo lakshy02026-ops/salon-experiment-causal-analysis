@@ -1,0 +1,79 @@
+{
+  "estimand_coefficient": -0.014463556818181785,
+  "estimand_clustered_standard_error": 0.0024695274411481198,
+  "inference_status": "Sensitivity calculations only. Treatment is assigned at region level with one treated and one comparison region, so reliable treatment-level causal inference is not identifiable.",
+  "cluster_variable": "outlet_id",
+  "cluster_count": 22,
+  "treatment_assignment_unit": "region_group",
+  "treatment_assignment_units_by_group": {
+    "comparison": 1,
+    "treatment": 1
+  },
+  "replicates": 9999,
+  "seed": 20261130,
+  "observed_t": -5.856811541019955,
+  "null_distribution_quantiles_are_confidence_intervals": false,
+  "confidence_interval_implemented": false,
+  "methods": {
+    "rademacher_unadjusted": {
+      "method": "Rademacher wild-cluster bootstrap-t under restricted null",
+      "residual_adjustment": "none",
+      "seed": 20261130,
+      "replicates_requested": 9999,
+      "valid_draw_count": 9999,
+      "invalid_draw_count": 0,
+      "bootstrap_p_value_two_sided": 0.0001,
+      "exceedances": 0,
+      "observed_t": -5.856811541019955,
+      "bootstrap_covariance_reproduces_observed_se": true,
+      "null_distribution_coefficient_2_5_percentile": -0.007523058660468091,
+      "null_distribution_coefficient_97_5_percentile": 0.00762634194214907,
+      "null_distribution_t_2_5_percentile": -2.0684754888027785,
+      "null_distribution_t_97_5_percentile": 2.09574950110595,
+      "bootstrap_coefficient_min": -0.01349582093663887,
+      "bootstrap_coefficient_max": 0.014356078512397008
+    },
+    "rademacher_hc2": {
+      "method": "Rademacher wild-cluster bootstrap-t under restricted null",
+      "residual_adjustment": "HC2 observation-level restricted residual adjustment",
+      "seed": 20261131,
+      "replicates_requested": 9999,
+      "valid_draw_count": 9999,
+      "invalid_draw_count": 0,
+      "bootstrap_p_value_two_sided": 0.0001,
+      "exceedances": 0,
+      "observed_t": -5.856811541019955,
+      "bootstrap_covariance_reproduces_observed_se": true,
+      "null_distribution_coefficient_2_5_percentile": -0.007863471586223964,
+      "null_distribution_coefficient_97_5_percentile": 0.007989150960974216,
+      "null_distribution_t_2_5_percentile": -2.0650993917916223,
+      "null_distribution_t_97_5_percentile": 2.1182304019361653,
+      "bootstrap_coefficient_min": -0.014842063921206794,
+      "bootstrap_coefficient_max": 0.013375842916048486
+    },
+    "webb_six_point_hc2": {
+      "method": "Webb six-point wild-cluster bootstrap-t under restricted null",
+      "residual_adjustment": "HC2 observation-level restricted residual adjustment",
+      "seed": 20261132,
+      "replicates_requested": 9999,
+      "valid_draw_count": 9999,
+      "invalid_draw_count": 0,
+      "bootstrap_p_value_two_sided": 0.0001,
+      "exceedances": 0,
+      "observed_t": -5.856811541019955,
+      "bootstrap_covariance_reproduces_observed_se": true,
+      "null_distribution_coefficient_2_5_percentile": -0.007827190777248824,
+      "null_distribution_coefficient_97_5_percentile": 0.007929014532336968,
+      "null_distribution_t_2_5_percentile": -2.0890065439187193,
+      "null_distribution_t_97_5_percentile": 2.104659887907539,
+      "bootstrap_coefficient_min": -0.013041022426373783,
+      "bootstrap_coefficient_max": 0.01378186799355241
+    }
+  },
+  "limitations": [
+    "The 22 outlets are nested within only two region-level assignment units.",
+    "Outlet-level sign flips do not reproduce the treatment assignment mechanism.",
+    "The Webb and Rademacher p-values are computational sensitivities, not reliable causal inference.",
+    "HC2 adjusts restricted residuals for observation-level leverage; cluster-level CRV3 adjustment is not used."
+  ]
+}

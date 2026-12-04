@@ -1,0 +1,177 @@
+service_id,outlet_id,service_category,service_name,canonical_service_name,data_label
+SYN-SRV-01-01,SYN-OUT-001,Haircut,Haircut,Haircut,SYNTHETIC
+SYN-SRV-01-02,SYN-OUT-001,Hair coloring,Hair coloring,Hair coloring,SYNTHETIC
+SYN-SRV-01-03,SYN-OUT-001,Hair styling,Hair styling,Hair styling,SYNTHETIC
+SYN-SRV-01-04,SYN-OUT-001,Spa treatment,Spa treatment,Spa treatment,SYNTHETIC
+SYN-SRV-01-05,SYN-OUT-001,Manicure,Manicure,Manicure,SYNTHETIC
+SYN-SRV-01-06,SYN-OUT-001,Facial,Facial,Facial,SYNTHETIC
+SYN-SRV-01-07,SYN-OUT-001,Beard trim,Beard trim,Beard trim,SYNTHETIC
+SYN-SRV-01-08,SYN-OUT-001,Bridal styling,Bridal styling,Bridal styling,SYNTHETIC
+SYN-SRV-02-01,SYN-OUT-002,Haircut,Hair cut,Haircut,SYNTHETIC
+SYN-SRV-02-02,SYN-OUT-002,Hair coloring,Hair coloring,Hair coloring,SYNTHETIC
+SYN-SRV-02-03,SYN-OUT-002,Hair styling,Hair styling,Hair styling,SYNTHETIC
+SYN-SRV-02-04,SYN-OUT-002,Spa treatment,Spa treatment,Spa treatment,SYNTHETIC
+SYN-SRV-02-05,SYN-OUT-002,Manicure,Manicure,Manicure,SYNTHETIC
+SYN-SRV-02-06,SYN-OUT-002,Facial,Facial,Facial,SYNTHETIC
+SYN-SRV-02-07,SYN-OUT-002,Beard trim,Beard trim,Beard trim,SYNTHETIC
+SYN-SRV-02-08,SYN-OUT-002,Bridal styling,Bridal styling,Bridal styling,SYNTHETIC
+SYN-SRV-03-01,SYN-OUT-003,Haircut,Haircut Service,Haircut,SYNTHETIC
+SYN-SRV-03-02,SYN-OUT-003,Hair coloring,Hair coloring,Hair coloring,SYNTHETIC
+SYN-SRV-03-03,SYN-OUT-003,Hair styling,Hair styling,Hair styling,SYNTHETIC
+SYN-SRV-03-04,SYN-OUT-003,Spa treatment,Spa treatment,Spa treatment,SYNTHETIC
+SYN-SRV-03-05,SYN-OUT-003,Manicure,Manicure,Manicure,SYNTHETIC
+SYN-SRV-03-06,SYN-OUT-003,Facial,Facial,Facial,SYNTHETIC
+SYN-SRV-03-07,SYN-OUT-003,Beard trim,Beard trim,Beard trim,SYNTHETIC
+SYN-SRV-03-08,SYN-OUT-003,Bridal styling,Bridal styling,Bridal styling,SYNTHETIC
+SYN-SRV-04-01,SYN-OUT-004,Haircut,Haircut,Haircut,SYNTHETIC
+SYN-SRV-04-02,SYN-OUT-004,Hair coloring,Hair coloring,Hair coloring,SYNTHETIC
+SYN-SRV-04-03,SYN-OUT-004,Hair styling,Hair styling,Hair styling,SYNTHETIC
+SYN-SRV-04-04,SYN-OUT-004,Spa treatment,Spa treatment,Spa treatment,SYNTHETIC
+SYN-SRV-04-05,SYN-OUT-004,Manicure,Manicure,Manicure,SYNTHETIC
+SYN-SRV-04-06,SYN-OUT-004,Facial,Facial,Facial,SYNTHETIC
+SYN-SRV-04-07,SYN-OUT-004,Beard trim,Beard trim,Beard trim,SYNTHETIC
+SYN-SRV-04-08,SYN-OUT-004,Bridal styling,Bridal styling,Bridal styling,SYNTHETIC
+SYN-SRV-05-01,SYN-OUT-005,Haircut,Hair cut,Haircut,SYNTHETIC
+SYN-SRV-05-02,SYN-OUT-005,Hair coloring,Hair coloring,Hair coloring,SYNTHETIC
+SYN-SRV-05-03,SYN-OUT-005,Hair styling,Hair styling,Hair styling,SYNTHETIC
+SYN-SRV-05-04,SYN-OUT-005,Spa treatment,Spa treatment,Spa treatment,SYNTHETIC
+SYN-SRV-05-05,SYN-OUT-005,Manicure,Manicure,Manicure,SYNTHETIC
+SYN-SRV-05-06,SYN-OUT-005,Facial,Facial,Facial,SYNTHETIC
+SYN-SRV-05-07,SYN-OUT-005,Beard trim,Beard trim,Beard trim,SYNTHETIC
+SYN-SRV-05-08,SYN-OUT-005,Bridal styling,Bridal styling,Bridal styling,SYNTHETIC
+SYN-SRV-06-01,SYN-OUT-006,Haircut,Haircut Service,Haircut,SYNTHETIC
+SYN-SRV-06-02,SYN-OUT-006,Hair coloring,Hair coloring,Hair coloring,SYNTHETIC
+SYN-SRV-06-03,SYN-OUT-006,Hair styling,Hair styling,Hair styling,SYNTHETIC
+SYN-SRV-06-04,SYN-OUT-006,Spa treatment,Spa treatment,Spa treatment,SYNTHETIC
+SYN-SRV-06-05,SYN-OUT-006,Manicure,Manicure,Manicure,SYNTHETIC
+SYN-SRV-06-06,SYN-OUT-006,Facial,Facial,Facial,SYNTHETIC
+SYN-SRV-06-07,SYN-OUT-006,Beard trim,Beard trim,Beard trim,SYNTHETIC
+SYN-SRV-06-08,SYN-OUT-006,Bridal styling,Bridal styling,Bridal styling,SYNTHETIC
+SYN-SRV-07-01,SYN-OUT-007,Haircut,Haircut,Haircut,SYNTHETIC
+SYN-SRV-07-02,SYN-OUT-007,Hair coloring,Hair coloring,Hair coloring,SYNTHETIC
+SYN-SRV-07-03,SYN-OUT-007,Hair styling,Hair styling,Hair styling,SYNTHETIC
+SYN-SRV-07-04,SYN-OUT-007,Spa treatment,Spa treatment,Spa treatment,SYNTHETIC
+SYN-SRV-07-05,SYN-OUT-007,Manicure,Manicure,Manicure,SYNTHETIC
+SYN-SRV-07-06,SYN-OUT-007,Facial,Facial,Facial,SYNTHETIC
+SYN-SRV-07-07,SYN-OUT-007,Beard trim,Beard trim,Beard trim,SYNTHETIC
+SYN-SRV-07-08,SYN-OUT-007,Bridal styling,Bridal styling,Bridal styling,SYNTHETIC
+SYN-SRV-08-01,SYN-OUT-008,Haircut,Hair cut,Haircut,SYNTHETIC
+SYN-SRV-08-02,SYN-OUT-008,Hair coloring,Hair coloring,Hair coloring,SYNTHETIC
+SYN-SRV-08-03,SYN-OUT-008,Hair styling,Hair styling,Hair styling,SYNTHETIC
+SYN-SRV-08-04,SYN-OUT-008,Spa treatment,Spa treatment,Spa treatment,SYNTHETIC
+SYN-SRV-08-05,SYN-OUT-008,Manicure,Manicure,Manicure,SYNTHETIC
+SYN-SRV-08-06,SYN-OUT-008,Facial,Facial,Facial,SYNTHETIC
+SYN-SRV-08-07,SYN-OUT-008,Beard trim,Beard trim,Beard trim,SYNTHETIC
+SYN-SRV-08-08,SYN-OUT-008,Bridal styling,Bridal styling,Bridal styling,SYNTHETIC
+SYN-SRV-09-01,SYN-OUT-009,Haircut,Haircut Service,Haircut,SYNTHETIC
+SYN-SRV-09-02,SYN-OUT-009,Hair coloring,Hair coloring,Hair coloring,SYNTHETIC
+SYN-SRV-09-03,SYN-OUT-009,Hair styling,Hair styling,Hair styling,SYNTHETIC
+SYN-SRV-09-04,SYN-OUT-009,Spa treatment,Spa treatment,Spa treatment,SYNTHETIC
+SYN-SRV-09-05,SYN-OUT-009,Manicure,Manicure,Manicure,SYNTHETIC
+SYN-SRV-09-06,SYN-OUT-009,Facial,Facial,Facial,SYNTHETIC
+SYN-SRV-09-07,SYN-OUT-009,Beard trim,Beard trim,Beard trim,SYNTHETIC
+SYN-SRV-09-08,SYN-OUT-009,Bridal styling,Bridal styling,Bridal styling,SYNTHETIC
+SYN-SRV-10-01,SYN-OUT-010,Haircut,Haircut,Haircut,SYNTHETIC
+SYN-SRV-10-02,SYN-OUT-010,Hair coloring,Hair coloring,Hair coloring,SYNTHETIC
+SYN-SRV-10-03,SYN-OUT-010,Hair styling,Hair styling,Hair styling,SYNTHETIC
+SYN-SRV-10-04,SYN-OUT-010,Spa treatment,Spa treatment,Spa treatment,SYNTHETIC
+SYN-SRV-10-05,SYN-OUT-010,Manicure,Manicure,Manicure,SYNTHETIC
+SYN-SRV-10-06,SYN-OUT-010,Facial,Facial,Facial,SYNTHETIC
+SYN-SRV-10-07,SYN-OUT-010,Beard trim,Beard trim,Beard trim,SYNTHETIC
+SYN-SRV-10-08,SYN-OUT-010,Bridal styling,Bridal styling,Bridal styling,SYNTHETIC
+SYN-SRV-11-01,SYN-OUT-011,Haircut,Hair cut,Haircut,SYNTHETIC
+SYN-SRV-11-02,SYN-OUT-011,Hair coloring,Hair coloring,Hair coloring,SYNTHETIC
+SYN-SRV-11-03,SYN-OUT-011,Hair styling,Hair styling,Hair styling,SYNTHETIC
+SYN-SRV-11-04,SYN-OUT-011,Spa treatment,Spa treatment,Spa treatment,SYNTHETIC
+SYN-SRV-11-05,SYN-OUT-011,Manicure,Manicure,Manicure,SYNTHETIC
+SYN-SRV-11-06,SYN-OUT-011,Facial,Facial,Facial,SYNTHETIC
+SYN-SRV-11-07,SYN-OUT-011,Beard trim,Beard trim,Beard trim,SYNTHETIC
+SYN-SRV-11-08,SYN-OUT-011,Bridal styling,Bridal styling,Bridal styling,SYNTHETIC
+SYN-SRV-12-01,SYN-OUT-012,Haircut,Haircut Service,Haircut,SYNTHETIC
+SYN-SRV-12-02,SYN-OUT-012,Hair coloring,Hair coloring,Hair coloring,SYNTHETIC
+SYN-SRV-12-03,SYN-OUT-012,Hair styling,Hair styling,Hair styling,SYNTHETIC
+SYN-SRV-12-04,SYN-OUT-012,Spa treatment,Spa treatment,Spa treatment,SYNTHETIC
+SYN-SRV-12-05,SYN-OUT-012,Manicure,Manicure,Manicure,SYNTHETIC
+SYN-SRV-12-06,SYN-OUT-012,Facial,Facial,Facial,SYNTHETIC
+SYN-SRV-12-07,SYN-OUT-012,Beard trim,Beard trim,Beard trim,SYNTHETIC
+SYN-SRV-12-08,SYN-OUT-012,Bridal styling,Bridal styling,Bridal styling,SYNTHETIC
+SYN-SRV-13-01,SYN-OUT-013,Haircut,Haircut,Haircut,SYNTHETIC
+SYN-SRV-13-02,SYN-OUT-013,Hair coloring,Hair coloring,Hair coloring,SYNTHETIC
+SYN-SRV-13-03,SYN-OUT-013,Hair styling,Hair styling,Hair styling,SYNTHETIC
+SYN-SRV-13-04,SYN-OUT-013,Spa treatment,Spa treatment,Spa treatment,SYNTHETIC
+SYN-SRV-13-05,SYN-OUT-013,Manicure,Manicure,Manicure,SYNTHETIC
+SYN-SRV-13-06,SYN-OUT-013,Facial,Facial,Facial,SYNTHETIC
+SYN-SRV-13-07,SYN-OUT-013,Beard trim,Beard trim,Beard trim,SYNTHETIC
+SYN-SRV-13-08,SYN-OUT-013,Bridal styling,Bridal styling,Bridal styling,SYNTHETIC
+SYN-SRV-14-01,SYN-OUT-014,Haircut,Hair cut,Haircut,SYNTHETIC
+SYN-SRV-14-02,SYN-OUT-014,Hair coloring,Hair coloring,Hair coloring,SYNTHETIC
+SYN-SRV-14-03,SYN-OUT-014,Hair styling,Hair styling,Hair styling,SYNTHETIC
+SYN-SRV-14-04,SYN-OUT-014,Spa treatment,Spa treatment,Spa treatment,SYNTHETIC
+SYN-SRV-14-05,SYN-OUT-014,Manicure,Manicure,Manicure,SYNTHETIC
+SYN-SRV-14-06,SYN-OUT-014,Facial,Facial,Facial,SYNTHETIC
+SYN-SRV-14-07,SYN-OUT-014,Beard trim,Beard trim,Beard trim,SYNTHETIC
+SYN-SRV-14-08,SYN-OUT-014,Bridal styling,Bridal styling,Bridal styling,SYNTHETIC
+SYN-SRV-15-01,SYN-OUT-015,Haircut,Haircut Service,Haircut,SYNTHETIC
+SYN-SRV-15-02,SYN-OUT-015,Hair coloring,Hair coloring,Hair coloring,SYNTHETIC
+SYN-SRV-15-03,SYN-OUT-015,Hair styling,Hair styling,Hair styling,SYNTHETIC
+SYN-SRV-15-04,SYN-OUT-015,Spa treatment,Spa treatment,Spa treatment,SYNTHETIC
+SYN-SRV-15-05,SYN-OUT-015,Manicure,Manicure,Manicure,SYNTHETIC
+SYN-SRV-15-06,SYN-OUT-015,Facial,Facial,Facial,SYNTHETIC
+SYN-SRV-15-07,SYN-OUT-015,Beard trim,Beard trim,Beard trim,SYNTHETIC
+SYN-SRV-15-08,SYN-OUT-015,Bridal styling,Bridal styling,Bridal styling,SYNTHETIC
+SYN-SRV-16-01,SYN-OUT-016,Haircut,Haircut,Haircut,SYNTHETIC
+SYN-SRV-16-02,SYN-OUT-016,Hair coloring,Hair coloring,Hair coloring,SYNTHETIC
+SYN-SRV-16-03,SYN-OUT-016,Hair styling,Hair styling,Hair styling,SYNTHETIC
+SYN-SRV-16-04,SYN-OUT-016,Spa treatment,Spa treatment,Spa treatment,SYNTHETIC
+SYN-SRV-16-05,SYN-OUT-016,Manicure,Manicure,Manicure,SYNTHETIC
+SYN-SRV-16-06,SYN-OUT-016,Facial,Facial,Facial,SYNTHETIC
+SYN-SRV-16-07,SYN-OUT-016,Beard trim,Beard trim,Beard trim,SYNTHETIC
+SYN-SRV-16-08,SYN-OUT-016,Bridal styling,Bridal styling,Bridal styling,SYNTHETIC
+SYN-SRV-17-01,SYN-OUT-017,Haircut,Hair cut,Haircut,SYNTHETIC
+SYN-SRV-17-02,SYN-OUT-017,Hair coloring,Hair coloring,Hair coloring,SYNTHETIC
+SYN-SRV-17-03,SYN-OUT-017,Hair styling,Hair styling,Hair styling,SYNTHETIC
+SYN-SRV-17-04,SYN-OUT-017,Spa treatment,Spa treatment,Spa treatment,SYNTHETIC
+SYN-SRV-17-05,SYN-OUT-017,Manicure,Manicure,Manicure,SYNTHETIC
+SYN-SRV-17-06,SYN-OUT-017,Facial,Facial,Facial,SYNTHETIC
+SYN-SRV-17-07,SYN-OUT-017,Beard trim,Beard trim,Beard trim,SYNTHETIC
+SYN-SRV-17-08,SYN-OUT-017,Bridal styling,Bridal styling,Bridal styling,SYNTHETIC
+SYN-SRV-18-01,SYN-OUT-018,Haircut,Haircut Service,Haircut,SYNTHETIC
+SYN-SRV-18-02,SYN-OUT-018,Hair coloring,Hair coloring,Hair coloring,SYNTHETIC
+SYN-SRV-18-03,SYN-OUT-018,Hair styling,Hair styling,Hair styling,SYNTHETIC
+SYN-SRV-18-04,SYN-OUT-018,Spa treatment,Spa treatment,Spa treatment,SYNTHETIC
+SYN-SRV-18-05,SYN-OUT-018,Manicure,Manicure,Manicure,SYNTHETIC
+SYN-SRV-18-06,SYN-OUT-018,Facial,Facial,Facial,SYNTHETIC
+SYN-SRV-18-07,SYN-OUT-018,Beard trim,Beard trim,Beard trim,SYNTHETIC
+SYN-SRV-18-08,SYN-OUT-018,Bridal styling,Bridal styling,Bridal styling,SYNTHETIC
+SYN-SRV-19-01,SYN-OUT-019,Haircut,Haircut,Haircut,SYNTHETIC
+SYN-SRV-19-02,SYN-OUT-019,Hair coloring,Hair coloring,Hair coloring,SYNTHETIC
+SYN-SRV-19-03,SYN-OUT-019,Hair styling,Hair styling,Hair styling,SYNTHETIC
+SYN-SRV-19-04,SYN-OUT-019,Spa treatment,Spa treatment,Spa treatment,SYNTHETIC
+SYN-SRV-19-05,SYN-OUT-019,Manicure,Manicure,Manicure,SYNTHETIC
+SYN-SRV-19-06,SYN-OUT-019,Facial,Facial,Facial,SYNTHETIC
+SYN-SRV-19-07,SYN-OUT-019,Beard trim,Beard trim,Beard trim,SYNTHETIC
+SYN-SRV-19-08,SYN-OUT-019,Bridal styling,Bridal styling,Bridal styling,SYNTHETIC
+SYN-SRV-20-01,SYN-OUT-020,Haircut,Hair cut,Haircut,SYNTHETIC
+SYN-SRV-20-02,SYN-OUT-020,Hair coloring,Hair coloring,Hair coloring,SYNTHETIC
+SYN-SRV-20-03,SYN-OUT-020,Hair styling,Hair styling,Hair styling,SYNTHETIC
+SYN-SRV-20-04,SYN-OUT-020,Spa treatment,Spa treatment,Spa treatment,SYNTHETIC
+SYN-SRV-20-05,SYN-OUT-020,Manicure,Manicure,Manicure,SYNTHETIC
+SYN-SRV-20-06,SYN-OUT-020,Facial,Facial,Facial,SYNTHETIC
+SYN-SRV-20-07,SYN-OUT-020,Beard trim,Beard trim,Beard trim,SYNTHETIC
+SYN-SRV-20-08,SYN-OUT-020,Bridal styling,Bridal styling,Bridal styling,SYNTHETIC
+SYN-SRV-21-01,SYN-OUT-021,Haircut,Haircut Service,Haircut,SYNTHETIC
+SYN-SRV-21-02,SYN-OUT-021,Hair coloring,Hair coloring,Hair coloring,SYNTHETIC
+SYN-SRV-21-03,SYN-OUT-021,Hair styling,Hair styling,Hair styling,SYNTHETIC
+SYN-SRV-21-04,SYN-OUT-021,Spa treatment,Spa treatment,Spa treatment,SYNTHETIC
+SYN-SRV-21-05,SYN-OUT-021,Manicure,Manicure,Manicure,SYNTHETIC
+SYN-SRV-21-06,SYN-OUT-021,Facial,Facial,Facial,SYNTHETIC
+SYN-SRV-21-07,SYN-OUT-021,Beard trim,Beard trim,Beard trim,SYNTHETIC
+SYN-SRV-21-08,SYN-OUT-021,Bridal styling,Bridal styling,Bridal styling,SYNTHETIC
+SYN-SRV-22-01,SYN-OUT-022,Haircut,Haircut,Haircut,SYNTHETIC
+SYN-SRV-22-02,SYN-OUT-022,Hair coloring,Hair coloring,Hair coloring,SYNTHETIC
+SYN-SRV-22-03,SYN-OUT-022,Hair styling,Hair styling,Hair styling,SYNTHETIC
+SYN-SRV-22-04,SYN-OUT-022,Spa treatment,Spa treatment,Spa treatment,SYNTHETIC
+SYN-SRV-22-05,SYN-OUT-022,Manicure,Manicure,Manicure,SYNTHETIC
+SYN-SRV-22-06,SYN-OUT-022,Facial,Facial,Facial,SYNTHETIC
+SYN-SRV-22-07,SYN-OUT-022,Beard trim,Beard trim,Beard trim,SYNTHETIC
+SYN-SRV-22-08,SYN-OUT-022,Bridal styling,Bridal styling,Bridal styling,SYNTHETIC

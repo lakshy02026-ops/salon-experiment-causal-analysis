@@ -1,0 +1,264 @@
+{
+  "synthetic_data": true,
+  "observation_window": {
+    "start_inclusive": "2025-01-01",
+    "end_exclusive": "2026-01-01",
+    "calendar_year": 2025
+  },
+  "eligible_appointments": 274422,
+  "eligible_customers": 99979,
+  "eligible_appointments_by_arm": {
+    "control": 135725,
+    "treatment": 138697
+  },
+  "eligible_customers_by_arm": {
+    "control": 49991,
+    "treatment": 49988
+  },
+  "excluded_unidentified_walk_ins": 25000,
+  "excluded_invalid_outlets": 278,
+  "excluded_outside_2025_window": 0,
+  "excluded_inconsistent_assignments": 0,
+  "missing_assignments": 0,
+  "srm": {
+    "observed_control": 50000,
+    "observed_treatment": 50000,
+    "expected_control": 50000.0,
+    "expected_treatment": 50000.0,
+    "chi_square": 0.0,
+    "p_value": 1.0
+  },
+  "no_show": {
+    "groups": [
+      {
+        "group": "control",
+        "appointments": 135725,
+        "customers": 49991,
+        "rate": 0.11620556271873274,
+        "customer_mean": 0.11694077156110322,
+        "customer_sd": 0.22567359776731838
+      },
+      {
+        "group": "treatment",
+        "appointments": 138697,
+        "customers": 49988,
+        "rate": 0.09150882859759044,
+        "customer_mean": 0.09113358634643741,
+        "customer_sd": 0.19745070483301988
+      }
+    ],
+    "estimand": "appointment-weighted proportion; numerator is outcome appointments and denominator is all eligible appointments",
+    "control_rate": 0.11620556271873274,
+    "treatment_rate": 0.09150882859759044,
+    "absolute_difference": -0.024696734121142302,
+    "relative_change": -0.2125262641765178,
+    "customer_bootstrap_difference": -0.024696734121142302,
+    "customer_bootstrap_ci_95": [
+      -0.026971850361621478,
+      -0.022383469304489804
+    ],
+    "customer_bootstrap_sd": 0.0011792140499372152,
+    "primary_inference": "customer-clustered bootstrap percentile 95% CI",
+    "bootstrap_samples": 5000,
+    "bootstrap_seed": 20261119,
+    "ordinary_appointment_chi_square": "Not primary and unsuitable for customer-randomized repeated appointments",
+    "appointment_control_successes": 15772,
+    "appointment_treatment_successes": 12692
+  },
+  "cuped_no_show": {
+    "status": "exploratory",
+    "does_not_replace_primary_analysis": true,
+    "covariate": "number of appointments with booking_date before 2024-12-01",
+    "covariate_unit": "customer",
+    "cutoff": "2024-12-01",
+    "customer_history_is_booking_count_only": true,
+    "january_2025_no_show_outcomes_not_used_as_baseline": true,
+    "coverage": [
+      {
+        "assigned_group": "control",
+        "customers": 50000,
+        "customers_with_history": 823,
+        "customers_without_history": 49177,
+        "history_coverage": 0.01646
+      },
+      {
+        "assigned_group": "treatment",
+        "customers": 50000,
+        "customers_with_history": 795,
+        "customers_without_history": 49205,
+        "history_coverage": 0.0159
+      }
+    ],
+    "eligible_customers_with_history": 1618,
+    "eligible_customers_without_history": 98361,
+    "eligible_coverage": 0.016183398513687875,
+    "mean_observed_booking_count": 1.0087241003271539,
+    "missing_history_mean": 0.9799505870520585,
+    "cuped_coefficient_booking_count": -0.02007700770077936,
+    "cuped_coefficient_missing_history": 0.0004982651231772318,
+    "arm_comparison": [
+      {
+        "group": "control",
+        "appointments": 135725,
+        "customers": 49991,
+        "customers_with_history": 823,
+        "customers_without_history": 49168,
+        "unadjusted_rate": 0.11620556271873274,
+        "cuped_adjusted_rate": 0.11620522799701824
+      },
+      {
+        "group": "treatment",
+        "appointments": 138697,
+        "customers": 49988,
+        "customers_with_history": 795,
+        "customers_without_history": 49193,
+        "unadjusted_rate": 0.09150882859759044,
+        "cuped_adjusted_rate": 0.09150915614688637
+      }
+    ],
+    "unadjusted": {
+      "estimate": -0.024696734121142302,
+      "ci_95": [
+        -0.026971850361621478,
+        -0.022383469304489804
+      ],
+      "bootstrap_sd": 0.0011792140499372152
+    },
+    "cuped": {
+      "estimate": -0.024696071850131868,
+      "ci_95": [
+        -0.026969998377005144,
+        -0.022382003708999097
+      ],
+      "bootstrap_sd": 0.0011791365417565297
+    },
+    "variance_diagnostics": {
+      "appointment_outcome_variance_reduction": 8.042583103939904e-07,
+      "bootstrap_variance_reduction": 0.0001314530359174393,
+      "unadjusted_ci_width": 0.004588381057131673,
+      "cuped_ci_width": 0.004587994668006048,
+      "cuped_ci_is_narrower": true
+    },
+    "bootstrap_samples": 5000,
+    "bootstrap_seed": 20261119,
+    "primary_inference": "customer-clustered bootstrap percentile 95% CI",
+    "coefficient_estimation": "appointment-weighted least squares with imputed booking count and missing-history indicator; fixed coefficient used for all bootstrap samples",
+    "not_confirmed_variance_reduction": true
+  },
+  "cancellation": {
+    "groups": [
+      {
+        "group": "control",
+        "appointments": 135725,
+        "customers": 49991,
+        "rate": 0.08327132068520907,
+        "customer_mean": 0.08307224665519157,
+        "customer_sd": 0.19157708143715393
+      },
+      {
+        "group": "treatment",
+        "appointments": 138697,
+        "customers": 49988,
+        "rate": 0.08642580589342236,
+        "customer_mean": 0.08720185701711267,
+        "customer_sd": 0.1950014347788654
+      }
+    ],
+    "estimand": "appointment-weighted proportion; numerator is outcome appointments and denominator is all eligible appointments",
+    "control_rate": 0.08327132068520907,
+    "treatment_rate": 0.08642580589342236,
+    "absolute_difference": 0.0031544852082132924,
+    "relative_change": 0.037882012465470634,
+    "customer_bootstrap_difference": 0.0031544852082132924,
+    "customer_bootstrap_ci_95": [
+      0.0010533405233222367,
+      0.005276959474976333
+    ],
+    "customer_bootstrap_sd": 0.001075846769390065,
+    "primary_inference": "customer-clustered bootstrap percentile 95% CI",
+    "bootstrap_samples": 5000,
+    "bootstrap_seed": 20261119,
+    "ordinary_appointment_chi_square": "Not primary and unsuitable for customer-randomized repeated appointments"
+  },
+  "retention": [
+    {
+      "group": "control",
+      "customers": 49991,
+      "customers_with_repeat_appointment": 40245,
+      "repeat_appointment_rate": 0.805044908083455,
+      "metric_definition": "percentage of eligible customers with at least two eligible appointments in 2025; descriptive only, not causal retention"
+    },
+    {
+      "group": "treatment",
+      "customers": 49988,
+      "customers_with_repeat_appointment": 40847,
+      "repeat_appointment_rate": 0.8171361126670401,
+      "metric_definition": "percentage of eligible customers with at least two eligible appointments in 2025; descriptive only, not causal retention"
+    }
+  ],
+  "revenue": {
+    "estimand": "appointment-weighted mean revenue per valid visit",
+    "denominator": "eligible appointments in 2025 with valid_revenue_flag=True and revenue >= 0; missing and negative revenue excluded; zero revenue included",
+    "control_mean": 1106.374047709061,
+    "treatment_mean": 1154.958383337322,
+    "absolute_difference_treatment_minus_control": 48.58433562826144,
+    "customer_bootstrap_ci_95": [
+      39.433081883417074,
+      57.78376073646262
+    ],
+    "customer_bootstrap_sd": 4.685391975829659,
+    "bootstrap_samples": 5000,
+    "bootstrap_seed": 20261119,
+    "groups": [
+      {
+        "group": "control",
+        "valid_revenue_visits": 134901,
+        "zero_revenue_visits": 26927,
+        "positive_revenue_visits": 107974,
+        "negative_revenue_visits": 140,
+        "missing_revenue_visits": 684,
+        "mean_revenue_per_valid_visit": 1106.374047709061
+      },
+      {
+        "group": "treatment",
+        "valid_revenue_visits": 137889,
+        "zero_revenue_visits": 24573,
+        "positive_revenue_visits": 113316,
+        "negative_revenue_visits": 136,
+        "missing_revenue_visits": 672,
+        "mean_revenue_per_valid_visit": 1154.958383337322
+      }
+    ]
+  },
+  "power": {
+    "method": "simplified normal-approximation power calculation adjusted for estimated within-customer clustering",
+    "pooled_observed_no_show_rate": 0.1037234624046177,
+    "control_customer_n": 49991,
+    "treatment_customer_n": 49988,
+    "mean_appointments_per_customer": 2.7447964072455218,
+    "estimated_outcome_icc": 0.008336988973879477,
+    "estimated_design_effect": 1.0145463484088704,
+    "effective_customer_n_per_arm": 49271,
+    "alpha": 0.05,
+    "assumed_power": 0.8,
+    "practical_absolute_effect": 0.02,
+    "effect_is_illustrative": true,
+    "not_a_definitive_power_claim": true,
+    "power_for_2_percentage_points": 0.999999999999999,
+    "estimated_min_detectable_absolute_effect": 0.005599999999999994,
+    "mde_treatment_rate": 0.1093234624046177,
+    "cohen_h_for_2_percentage_points": 0.06305394238411755
+  },
+  "validation": {
+    "groups_nonempty": true,
+    "binary_outcomes_valid": true,
+    "no_show_estimator_consistent": true,
+    "cancellation_estimator_consistent": true,
+    "revenue_estimator_consistent": true,
+    "cuped_uses_pre_assignment_booking_count": true,
+    "bootstrap_samples": 5000,
+    "bootstrap_reproducible_seed": 20261119,
+    "observation_window_valid": true,
+    "synthetic_truth_not_used": true
+  }
+}

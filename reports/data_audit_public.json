@@ -1,0 +1,21 @@
+{
+    "generated_at_utc":  "2026-11-14T10:08:41.826810+00:00",
+    "status":  "no_supported_data_files_found",
+    "data_directory":  "data\\raw",
+    "supported_file_count":  0,
+    "table_count":  0,
+    "source_files":  [
+
+                     ],
+    "cleaning_actions_performed":  [
+
+                                   ],
+    "notes":  [
+                  "Source files were read only and were not modified.",
+                  "Duplicate counts represent exact duplicate rows, not business-key duplicates.",
+                  "CSV missingness follows pandas default missing-value parsing."
+              ],
+    "tables":  [
+
+               ]
+}

@@ -1,0 +1,589 @@
+{
+  "synthetic_data": true,
+  "input_file": "data/processed/historical_did_clean.csv",
+  "validation": {
+    "rows": 792,
+    "columns": [
+      "month",
+      "outlet_id",
+      "region_group",
+      "treatment_region",
+      "post_intervention",
+      "intervention_active",
+      "appointment_count",
+      "no_show_count",
+      "no_show_rate",
+      "revenue_per_visit",
+      "data_label"
+    ],
+    "outlet_count": 22,
+    "month_count": 36,
+    "start_month": "2023-01-01",
+    "end_month": "2025-12-01",
+    "outlet_month_duplicates": 0,
+    "missing_by_column": {
+      "month": 0,
+      "outlet_id": 0,
+      "region_group": 0,
+      "treatment_region": 0,
+      "post_intervention": 0,
+      "intervention_active": 0,
+      "appointment_count": 0,
+      "no_show_count": 0,
+      "no_show_rate": 0,
+      "revenue_per_visit": 0,
+      "data_label": 0
+    },
+    "invalid_no_show_rows": 0,
+    "month_outlet_coverage_min": 22,
+    "month_outlet_coverage_max": 22,
+    "outlet_month_coverage_min": 36,
+    "outlet_month_coverage_max": 36,
+    "region_outlet_counts": {
+      "('Comparison region', 0)": 11,
+      "('Treatment region', 1)": 11
+    },
+    "treatment_assignment_unit": "region_group",
+    "independent_assignment_unit_count": 2,
+    "independent_assignment_units_by_group": {
+      "0": 1,
+      "1": 1
+    },
+    "outlets_by_assignment_region": {
+      "('Comparison region', 0)": 11,
+      "('Treatment region', 1)": 11
+    },
+    "region_assignment_design": {
+      "Comparison region": {
+        "treatment_region": 0,
+        "outlet_count": 11
+      },
+      "Treatment region": {
+        "treatment_region": 1,
+        "outlet_count": 11
+      }
+    },
+    "region_treatment_assignment_consistent": true,
+    "post_period_counts": {
+      "0": 528,
+      "1": 264
+    }
+  },
+  "basic_did": {
+    "no_show_rate_unweighted": {
+      "coefficient": -0.014463556818181785,
+      "std_error_cluster_outlet": 0.0024695274411481198,
+      "ci_95_low": -0.019303741661665458,
+      "ci_95_high": -0.009623371974698113,
+      "p_value_cluster_outlet": 4.718380358529835e-09,
+      "descriptive_2x2_did": -0.01446355681818183,
+      "pre_control_mean": 0.11059089772727272,
+      "pre_treatment_mean": 0.11121727272727273,
+      "post_control_mean": 0.11553918181818182,
+      "post_treatment_mean": 0.101702,
+      "outcome": "no_show_rate",
+      "weighted_by": null,
+      "specification": "outlet fixed effects + month fixed effects + treatment-by-post interaction"
+    },
+    "no_show_rate_appointment_weighted": {
+      "coefficient": -0.014140122719490049,
+      "std_error_cluster_outlet": 0.0024525597491523955,
+      "ci_95_low": -0.01894705149776133,
+      "ci_95_high": -0.009333193941218764,
+      "p_value_cluster_outlet": 8.143785949375856e-09,
+      "descriptive_2x2_did": -0.01446355681818183,
+      "pre_control_mean": 0.11059089772727272,
+      "pre_treatment_mean": 0.11121727272727273,
+      "post_control_mean": 0.11553918181818182,
+      "post_treatment_mean": 0.101702,
+      "outcome": "no_show_rate",
+      "weighted_by": "appointment_count",
+      "specification": "outlet fixed effects + month fixed effects + treatment-by-post interaction"
+    },
+    "revenue_per_visit": {
+      "coefficient": -33.83753787878766,
+      "std_error_cluster_outlet": 16.40420698612294,
+      "ci_95_low": -65.98919276652896,
+      "ci_95_high": -1.6858829910463484,
+      "p_value_cluster_outlet": 0.039137777982474406,
+      "descriptive_2x2_did": -33.837537878788,
+      "pre_control_mean": 1174.1144696969695,
+      "pre_treatment_mean": 1182.4036742424244,
+      "post_control_mean": 1198.6390909090908,
+      "post_treatment_mean": 1173.0907575757576,
+      "outcome": "revenue_per_visit",
+      "weighted_by": null,
+      "specification": "outlet fixed effects + month fixed effects + treatment-by-post interaction"
+    }
+  },
+  "parallel_trends": {
+    "model": "Pre-intervention no-show rate on linear month trend and treatment-region interaction",
+    "unweighted": {
+      "coefficient": 0.0003515265217391267,
+      "std_error_cluster_outlet": 0.00018361776692966437,
+      "ci_95_low": -8.357688364685255e-06,
+      "ci_95_high": 0.0007114107318429387,
+      "p_value_cluster_outlet": 0.055563038135121354
+    },
+    "appointment_count_weighted": {
+      "coefficient": 0.00034259184149199506,
+      "std_error_cluster_outlet": 0.00017592456089451252,
+      "ci_95_low": -2.21396185727307e-06,
+      "ci_95_high": 0.0006873976448412633,
+      "p_value_cluster_outlet": 0.051489282474440824
+    },
+    "interpretation": "A small p-value is evidence against equal linear pre-trends; a non-significant p-value does not prove parallel trends."
+  },
+  "parallel_trends_assessment": "Failed or concerning: the pre-treatment differential trend is statistically distinguishable",
+  "event_study": {
+    "reference_relative_month": -1,
+    "specification": "outlet fixed effects + month fixed effects + treatment-by-relative-month interactions",
+    "covariance": "outlet-clustered",
+    "pre_reference_coefficients": [
+      {
+        "relative_month": -24,
+        "coefficient": -0.02178627272727242,
+        "std_error_cluster_outlet": 0.012101394571226717,
+        "ci_95_low": -0.04550457024958532,
+        "ci_95_high": 0.001932024795040472,
+        "p_value_cluster_outlet": 0.07181155846330031,
+        "reference": false
+      },
+      {
+        "relative_month": -23,
+        "coefficient": -0.009305636363636186,
+        "std_error_cluster_outlet": 0.01143308837598559,
+        "ci_95_low": -0.03171407781263148,
+        "ci_95_high": 0.013102805085359107,
+        "p_value_cluster_outlet": 0.41568992687377593,
+        "reference": false
+      },
+      {
+        "relative_month": -22,
+        "coefficient": -0.014059272727272476,
+        "std_error_cluster_outlet": 0.01229020707498035,
+        "ci_95_low": -0.038147635956773326,
+        "ci_95_high": 0.010029090502228371,
+        "p_value_cluster_outlet": 0.25264807386603794,
+        "reference": false
+      },
+      {
+        "relative_month": -21,
+        "coefficient": -0.01741854545454515,
+        "std_error_cluster_outlet": 0.009870787849008106,
+        "ci_95_low": -0.03676493413763662,
+        "ci_95_high": 0.0019278432285463262,
+        "p_value_cluster_outlet": 0.07762158996071097,
+        "reference": false
+      },
+      {
+        "relative_month": -20,
+        "coefficient": -0.012774909090908785,
+        "std_error_cluster_outlet": 0.008845024297742664,
+        "ci_95_low": -0.03011083815686609,
+        "ci_95_high": 0.004561019975048521,
+        "p_value_cluster_outlet": 0.14865331843376645,
+        "reference": false
+      },
+      {
+        "relative_month": -19,
+        "coefficient": -0.01860718181818155,
+        "std_error_cluster_outlet": 0.00972778740086828,
+        "ci_95_low": -0.03767329477314588,
+        "ci_95_high": 0.0004589311367827788,
+        "p_value_cluster_outlet": 0.05577537164026349,
+        "reference": false
+      },
+      {
+        "relative_month": -18,
+        "coefficient": -0.01472954545454533,
+        "std_error_cluster_outlet": 0.01288469974658164,
+        "ci_95_low": -0.03998309290945771,
+        "ci_95_high": 0.010524002000367046,
+        "p_value_cluster_outlet": 0.25296340044148447,
+        "reference": false
+      },
+      {
+        "relative_month": -17,
+        "coefficient": -0.022273454545454263,
+        "std_error_cluster_outlet": 0.014509484407647788,
+        "ci_95_low": -0.05071152141868941,
+        "ci_95_high": 0.006164612327780882,
+        "p_value_cluster_outlet": 0.12476019675196308,
+        "reference": false
+      },
+      {
+        "relative_month": -16,
+        "coefficient": -0.023058363636363412,
+        "std_error_cluster_outlet": 0.01163027888414033,
+        "ci_95_low": -0.04585329137943514,
+        "ci_95_high": -0.0002634358932916796,
+        "p_value_cluster_outlet": 0.04741046723719565,
+        "reference": false
+      },
+      {
+        "relative_month": -15,
+        "coefficient": -0.013461181818181473,
+        "std_error_cluster_outlet": 0.010432448998259361,
+        "ci_95_low": -0.033908406125320784,
+        "ci_95_high": 0.006986042488957841,
+        "p_value_cluster_outlet": 0.1969401003290202,
+        "reference": false
+      },
+      {
+        "relative_month": -14,
+        "coefficient": -0.01588781818181786,
+        "std_error_cluster_outlet": 0.012162039547717227,
+        "ci_95_low": -0.039724977673895434,
+        "ci_95_high": 0.007949341310259712,
+        "p_value_cluster_outlet": 0.19143529882466404,
+        "reference": false
+      },
+      {
+        "relative_month": -13,
+        "coefficient": -0.013011545454545198,
+        "std_error_cluster_outlet": 0.011389384799261328,
+        "ci_95_low": -0.03533432946716535,
+        "ci_95_high": 0.009311238558074959,
+        "p_value_cluster_outlet": 0.2532764004531862,
+        "reference": false
+      },
+      {
+        "relative_month": -12,
+        "coefficient": -0.007344272727272403,
+        "std_error_cluster_outlet": 0.00976663958644226,
+        "ci_95_low": -0.0264865345666824,
+        "ci_95_high": 0.011797989112137594,
+        "p_value_cluster_outlet": 0.4520658515658099,
+        "reference": false
+      },
+      {
+        "relative_month": -11,
+        "coefficient": -0.009236272727272517,
+        "std_error_cluster_outlet": 0.011089861336980358,
+        "ci_95_low": -0.030972001541297232,
+        "ci_95_high": 0.012499456086752198,
+        "p_value_cluster_outlet": 0.4049251755688511,
+        "reference": false
+      },
+      {
+        "relative_month": -10,
+        "coefficient": -0.01116472727272691,
+        "std_error_cluster_outlet": 0.008574730815400796,
+        "ci_95_low": -0.027970890848038242,
+        "ci_95_high": 0.0056414363025844225,
+        "p_value_cluster_outlet": 0.1928993331180403,
+        "reference": false
+      },
+      {
+        "relative_month": -9,
+        "coefficient": -0.021148272727272342,
+        "std_error_cluster_outlet": 0.009331807514266509,
+        "ci_95_low": -0.039438279365894946,
+        "ci_95_high": -0.0028582660886497385,
+        "p_value_cluster_outlet": 0.023435661539386223,
+        "reference": false
+      },
+      {
+        "relative_month": -8,
+        "coefficient": -0.009512818181817938,
+        "std_error_cluster_outlet": 0.013156140336943392,
+        "ci_95_low": -0.03529837941778163,
+        "ci_95_high": 0.01627274305414576,
+        "p_value_cluster_outlet": 0.4696365156146485,
+        "reference": false
+      },
+      {
+        "relative_month": -7,
+        "coefficient": -0.01131227272727239,
+        "std_error_cluster_outlet": 0.010477947416358055,
+        "ci_95_low": -0.03184867229523869,
+        "ci_95_high": 0.00922412684069391,
+        "p_value_cluster_outlet": 0.28030840702094917,
+        "reference": false
+      },
+      {
+        "relative_month": -6,
+        "coefficient": -0.012903090909090704,
+        "std_error_cluster_outlet": 0.012336166201871206,
+        "ci_95_low": -0.03708153237205854,
+        "ci_95_high": 0.011275350553877128,
+        "p_value_cluster_outlet": 0.29558120324765325,
+        "reference": false
+      },
+      {
+        "relative_month": -5,
+        "coefficient": -0.014404363636363285,
+        "std_error_cluster_outlet": 0.00991532346361035,
+        "ci_95_low": -0.033838040520104515,
+        "ci_95_high": 0.005029313247377945,
+        "p_value_cluster_outlet": 0.1462966112212457,
+        "reference": false
+      },
+      {
+        "relative_month": -4,
+        "coefficient": -0.01294781818181791,
+        "std_error_cluster_outlet": 0.011215693162108702,
+        "ci_95_low": -0.034930172841203116,
+        "ci_95_high": 0.0090345364775673,
+        "p_value_cluster_outlet": 0.2483207969880178,
+        "reference": false
+      },
+      {
+        "relative_month": -3,
+        "coefficient": -0.013440272727272424,
+        "std_error_cluster_outlet": 0.011330651244055644,
+        "ci_95_low": -0.03564794108700545,
+        "ci_95_high": 0.008767395632460597,
+        "p_value_cluster_outlet": 0.2355484059825549,
+        "reference": false
+      },
+      {
+        "relative_month": -2,
+        "coefficient": -0.01087509090909057,
+        "std_error_cluster_outlet": 0.011422432210038146,
+        "ci_95_low": -0.03326264665661559,
+        "ci_95_high": 0.01151246483843445,
+        "p_value_cluster_outlet": 0.3410554500143834,
+        "reference": false
+      }
+    ]
+  },
+  "placebo": {
+    "coefficient": 0.0040211363636364055,
+    "std_error_cluster_outlet": 0.0031552101249260143,
+    "ci_95_low": -0.0021629618448747072,
+    "ci_95_high": 0.010205234572147517,
+    "p_value_cluster_outlet": 0.2025063595673211,
+    "fake_cutoff": "2024-07-01",
+    "observed_months": 24
+  },
+  "sensitivity": {
+    "leave_one_out": [
+      {
+        "omitted_outlet": "SYN-OUT-001",
+        "coefficient": -0.014968763257575686,
+        "ci_95_low": -0.019945840392776953,
+        "ci_95_high": -0.00999168612237442
+      },
+      {
+        "omitted_outlet": "SYN-OUT-002",
+        "coefficient": -0.01436306022727272,
+        "ci_95_low": -0.019458909936436272,
+        "ci_95_high": -0.009267210518109168
+      },
+      {
+        "omitted_outlet": "SYN-OUT-003",
+        "coefficient": -0.01446103522727274,
+        "ci_95_low": -0.019561628758481175,
+        "ci_95_high": -0.009360441696064304
+      },
+      {
+        "omitted_outlet": "SYN-OUT-004",
+        "coefficient": -0.014025239393939397,
+        "ci_95_low": -0.019034767258984023,
+        "ci_95_high": -0.009015711528894771
+      },
+      {
+        "omitted_outlet": "SYN-OUT-005",
+        "coefficient": -0.014837863257575773,
+        "ci_95_low": -0.01987006266399497,
+        "ci_95_high": -0.009805663851156575
+      },
+      {
+        "omitted_outlet": "SYN-OUT-006",
+        "coefficient": -0.015480843560606049,
+        "ci_95_low": -0.020069592975417352,
+        "ci_95_high": -0.010892094145794746
+      },
+      {
+        "omitted_outlet": "SYN-OUT-007",
+        "coefficient": -0.013550039393939381,
+        "ci_95_low": -0.01824224640861049,
+        "ci_95_high": -0.00885783237926827
+      },
+      {
+        "omitted_outlet": "SYN-OUT-008",
+        "coefficient": -0.014190734090909075,
+        "ci_95_low": -0.019254108339214322,
+        "ci_95_high": -0.009127359842603829
+      },
+      {
+        "omitted_outlet": "SYN-OUT-009",
+        "coefficient": -0.014107321590909074,
+        "ci_95_low": -0.01914580333637763,
+        "ci_95_high": -0.009068839845440517
+      },
+      {
+        "omitted_outlet": "SYN-OUT-010",
+        "coefficient": -0.013890767424242407,
+        "ci_95_low": -0.018832645076198005,
+        "ci_95_high": -0.008948889772286809
+      },
+      {
+        "omitted_outlet": "SYN-OUT-011",
+        "coefficient": -0.014417618560606051,
+        "ci_95_low": -0.019517223589147453,
+        "ci_95_high": -0.00931801353206465
+      },
+      {
+        "omitted_outlet": "SYN-OUT-012",
+        "coefficient": -0.014716789393939386,
+        "ci_95_low": -0.01978717078857674,
+        "ci_95_high": -0.009646407999302033
+      },
+      {
+        "omitted_outlet": "SYN-OUT-013",
+        "coefficient": -0.014178551893939385,
+        "ci_95_low": -0.01924084517739198,
+        "ci_95_high": -0.009116258610486792
+      },
+      {
+        "omitted_outlet": "SYN-OUT-014",
+        "coefficient": -0.01393086439393939,
+        "ci_95_low": -0.018896365738303472,
+        "ci_95_high": -0.008965363049575306
+      },
+      {
+        "omitted_outlet": "SYN-OUT-015",
+        "coefficient": -0.013905638257575797,
+        "ci_95_low": -0.01885566208786813,
+        "ci_95_high": -0.008955614427283463
+      },
+      {
+        "omitted_outlet": "SYN-OUT-016",
+        "coefficient": -0.014110371590909127,
+        "ci_95_low": -0.019149882246550648,
+        "ci_95_high": -0.009070860935267608
+      },
+      {
+        "omitted_outlet": "SYN-OUT-017",
+        "coefficient": -0.015174542424242453,
+        "ci_95_low": -0.02002963577455015,
+        "ci_95_high": -0.010319449073934754
+      },
+      {
+        "omitted_outlet": "SYN-OUT-018",
+        "coefficient": -0.014648081060606055,
+        "ci_95_low": -0.01973265669658154,
+        "ci_95_high": -0.00956350542463057
+      },
+      {
+        "omitted_outlet": "SYN-OUT-019",
+        "coefficient": -0.015205325757575786,
+        "ci_95_low": -0.020038297393191556,
+        "ci_95_high": -0.010372354121960015
+      },
+      {
+        "omitted_outlet": "SYN-OUT-020",
+        "coefficient": -0.013716213257575785,
+        "ci_95_low": -0.018545067412115646,
+        "ci_95_high": -0.008887359103035923
+      },
+      {
+        "omitted_outlet": "SYN-OUT-021",
+        "coefficient": -0.015327001893939398,
+        "ci_95_low": -0.020064428781174815,
+        "ci_95_high": -0.010589575006703981
+      },
+      {
+        "omitted_outlet": "SYN-OUT-022",
+        "coefficient": -0.014991584090909074,
+        "ci_95_low": -0.019957296217356698,
+        "ci_95_high": -0.01002587196446145
+      }
+    ],
+    "wild_cluster_bootstrap": {
+      "estimand_coefficient": -0.014463556818181785,
+      "estimand_clustered_standard_error": 0.0024695274411481198,
+      "inference_status": "Sensitivity calculations only. Treatment is assigned at region level with one treated and one comparison region, so reliable treatment-level causal inference is not identifiable.",
+      "cluster_variable": "outlet_id",
+      "cluster_count": 22,
+      "treatment_assignment_unit": "region_group",
+      "treatment_assignment_units_by_group": {
+        "comparison": 1,
+        "treatment": 1
+      },
+      "replicates": 9999,
+      "seed": 20261130,
+      "observed_t": -5.856811541019955,
+      "null_distribution_quantiles_are_confidence_intervals": false,
+      "confidence_interval_implemented": false,
+      "methods": {
+        "rademacher_unadjusted": {
+          "method": "Rademacher wild-cluster bootstrap-t under restricted null",
+          "residual_adjustment": "none",
+          "seed": 20261130,
+          "replicates_requested": 9999,
+          "valid_draw_count": 9999,
+          "invalid_draw_count": 0,
+          "bootstrap_p_value_two_sided": 0.0001,
+          "exceedances": 0,
+          "observed_t": -5.856811541019955,
+          "bootstrap_covariance_reproduces_observed_se": true,
+          "null_distribution_coefficient_2_5_percentile": -0.007523058660468091,
+          "null_distribution_coefficient_97_5_percentile": 0.00762634194214907,
+          "null_distribution_t_2_5_percentile": -2.0684754888027785,
+          "null_distribution_t_97_5_percentile": 2.09574950110595,
+          "bootstrap_coefficient_min": -0.01349582093663887,
+          "bootstrap_coefficient_max": 0.014356078512397008
+        },
+        "rademacher_hc2": {
+          "method": "Rademacher wild-cluster bootstrap-t under restricted null",
+          "residual_adjustment": "HC2 observation-level restricted residual adjustment",
+          "seed": 20261131,
+          "replicates_requested": 9999,
+          "valid_draw_count": 9999,
+          "invalid_draw_count": 0,
+          "bootstrap_p_value_two_sided": 0.0001,
+          "exceedances": 0,
+          "observed_t": -5.856811541019955,
+          "bootstrap_covariance_reproduces_observed_se": true,
+          "null_distribution_coefficient_2_5_percentile": -0.007863471586223964,
+          "null_distribution_coefficient_97_5_percentile": 0.007989150960974216,
+          "null_distribution_t_2_5_percentile": -2.0650993917916223,
+          "null_distribution_t_97_5_percentile": 2.1182304019361653,
+          "bootstrap_coefficient_min": -0.014842063921206794,
+          "bootstrap_coefficient_max": 0.013375842916048486
+        },
+        "webb_six_point_hc2": {
+          "method": "Webb six-point wild-cluster bootstrap-t under restricted null",
+          "residual_adjustment": "HC2 observation-level restricted residual adjustment",
+          "seed": 20261132,
+          "replicates_requested": 9999,
+          "valid_draw_count": 9999,
+          "invalid_draw_count": 0,
+          "bootstrap_p_value_two_sided": 0.0001,
+          "exceedances": 0,
+          "observed_t": -5.856811541019955,
+          "bootstrap_covariance_reproduces_observed_se": true,
+          "null_distribution_coefficient_2_5_percentile": -0.007827190777248824,
+          "null_distribution_coefficient_97_5_percentile": 0.007929014532336968,
+          "null_distribution_t_2_5_percentile": -2.0890065439187193,
+          "null_distribution_t_97_5_percentile": 2.104659887907539,
+          "bootstrap_coefficient_min": -0.013041022426373783,
+          "bootstrap_coefficient_max": 0.01378186799355241
+        }
+      },
+      "limitations": [
+        "The 22 outlets are nested within only two region-level assignment units.",
+        "Outlet-level sign flips do not reproduce the treatment assignment mechanism.",
+        "The Webb and Rademacher p-values are computational sensitivities, not reliable causal inference.",
+        "HC2 adjusts restricted residuals for observation-level leverage; cluster-level CRV3 adjustment is not used."
+      ]
+    },
+    "outlet_cluster_limit": "The conventional covariance and wild bootstrap cluster by outlet, but treatment is assigned at region level. The 22 outlets are nested within one treated and one comparison region, so neither method provides reliable treatment-level causal inference."
+  },
+  "assumptions": {
+    "intervention_month": "2025-01-01",
+    "pre_period": "2023-01-01 through 2024-12-01",
+    "post_period": "2025-01-01 through 2025-12-01",
+    "treatment_definition": "treatment_region=1",
+    "comparison_definition": "treatment_region=0",
+    "outcome_primary": "no_show_rate",
+    "inference": "Conventional estimates use outlet-clustered HC1 covariance; wild-bootstrap calculations are separate outlet-level sensitivities only",
+    "synthetic_truth_not_used": true,
+    "observed_only": true
+  },
+  "causal_interpretation": "Treatment is assigned at region level with only one treated and one comparison region. Reliable treatment-level causal inference is not identifiable from this design. The basic estimates are descriptive/associational; outlet clustering and wild bootstrap sensitivities do not fix the insufficient assignment-unit count or the concerning pre-treatment trend. These synthetic results are not evidence of real-world salon impact."
+}

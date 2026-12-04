@@ -1,0 +1,71 @@
+# Python caches and package metadata
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment files and credentials
+.env
+.env.*
+!.env.example
+*.env
+credentials
+credentials.*
+secrets
+secrets.*
+api_key
+api_key.*
+api_keys
+api_keys.*
+token
+token.*
+tokens
+tokens.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Temporary files and logs
+*.log
+logs/
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*.orig
+*.rej
+*~
+
+# Operating system and editor artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/shelf/
+.idea/httpRequests/
+.vscode/.history/
+.vscode/*.log
+
+# Historical audit contains machine-local metadata; use the public copy
+/reports/data_audit.json
+
+# Exclude unfinished agent template until it is completed
+/.github/agents/github agent.agent.md

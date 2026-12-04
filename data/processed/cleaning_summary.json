@@ -1,0 +1,183 @@
+{
+  "synthetic_data": true,
+  "original_row_counts": {
+    "appointments": 300000,
+    "outlets": 22,
+    "stylists": 176,
+    "services": 176,
+    "product_sales": 72835,
+    "experiment_assignments": 100000,
+    "historical_did": 792
+  },
+  "cleaned_row_counts": {
+    "appointments": 299700,
+    "outlets": 22,
+    "stylists": 176,
+    "services": 176,
+    "product_sales": 72835,
+    "experiment_assignments": 100000,
+    "historical_did": 792
+  },
+  "decisions": [
+    {
+      "dataset": "appointments",
+      "issue": "Exact duplicate appointment records",
+      "original_row_count": 300000,
+      "rows_affected": 300,
+      "action": "Removed extra exact occurrences (kept first); recorded extras in duplicate_appointment_audit.csv",
+      "rows_removed": 300,
+      "rows_retained": 299700,
+      "reason": "Appointment ID and every field were exact duplicates, so extra occurrences are not distinct synthetic appointments."
+    },
+    {
+      "dataset": "appointments",
+      "issue": "Missing client ID",
+      "original_row_count": 300000,
+      "rows_affected": 25000,
+      "action": "Preserved missing values; added is_identified_customer and missing_client_id_flag",
+      "rows_removed": 0,
+      "rows_retained": 299700,
+      "reason": "Missing IDs correspond to unidentified/walk-in records and must not be recoded as new customers."
+    },
+    {
+      "dataset": "appointments",
+      "issue": "Missing stylist ID",
+      "original_row_count": 300000,
+      "rows_affected": 3000,
+      "action": "Preserved missing values and added missing_stylist_id_flag",
+      "rows_removed": 0,
+      "rows_retained": 299700,
+      "reason": "There is no verified fallback stylist and imputing one would fabricate an assignment."
+    },
+    {
+      "dataset": "appointments",
+      "issue": "Invalid outlet ID",
+      "original_row_count": 300000,
+      "rows_affected": 300,
+      "action": "Preserved invalid IDs and added invalid_outlet_id_flag",
+      "rows_removed": 0,
+      "rows_retained": 299700,
+      "reason": "Invalid outlet keys cannot be linked reliably; no substitute outlet was invented."
+    },
+    {
+      "dataset": "appointments",
+      "issue": "Missing revenue",
+      "original_row_count": 300000,
+      "rows_affected": 1500,
+      "action": "Preserved missing values and added missing_revenue_flag and valid_revenue_flag",
+      "rows_removed": 0,
+      "rows_retained": 299700,
+      "reason": "Missing revenue is unknown; imputing it would fabricate financial information."
+    },
+    {
+      "dataset": "appointments",
+      "issue": "Negative revenue",
+      "original_row_count": 300000,
+      "rows_affected": 300,
+      "action": "Preserved negative values and added negative_revenue_flag and valid_revenue_flag=False",
+      "rows_removed": 0,
+      "rows_retained": 299700,
+      "reason": "Negative values are invalid observed amounts and remain available for audit rather than being silently altered."
+    },
+    {
+      "dataset": "appointments",
+      "issue": "Noncanonical or inconsistent service names",
+      "original_row_count": 300000,
+      "rows_affected": 23832,
+      "action": "Added raw_service_name and standardized service_name from catalog canonical_service_name; kept unmatched names",
+      "rows_removed": 0,
+      "rows_retained": 299700,
+      "reason": "Service IDs provide a deterministic catalog mapping for canonical display names."
+    },
+    {
+      "dataset": "appointments",
+      "issue": "Appointment-service relationship",
+      "original_row_count": 300000,
+      "rows_affected": 0,
+      "action": "Added service_mapping_flag; no unmatched service relationship was removed",
+      "rows_removed": 0,
+      "rows_retained": 299700,
+      "reason": "The row is retained so service-ID and outlet relationship issues remain auditable."
+    },
+    {
+      "dataset": "appointments",
+      "issue": "Cancelled rows that may be no-shows",
+      "original_row_count": 300000,
+      "rows_affected": 25452,
+      "action": "Added possible_mislabeled_no_show_flag for a conservative review subset; preserved Cancelled status",
+      "rows_removed": 0,
+      "rows_retained": 299700,
+      "reason": "Observed fields alone do not prove which cancellations are mislabelled no-shows; synthetic truth metadata was not used."
+    },
+    {
+      "dataset": "appointments",
+      "issue": "Missing or inconsistent experiment assignment",
+      "original_row_count": 300000,
+      "rows_affected": 0,
+      "action": "Joined assignment table by client ID; preserved observed fields and added consistency flags",
+      "rows_removed": 0,
+      "rows_retained": 299700,
+      "reason": "Persistent customer assignment must be verifiable without replacing any observed appointment-group value."
+    },
+    {
+      "dataset": "product_sales",
+      "issue": "Appointment relationship and outlet consistency",
+      "original_row_count": 72835,
+      "rows_affected": 66,
+      "action": "Preserved all sales; added appointment_exists_flag, outlet_consistent_flag and sales_amount_valid_flag",
+      "rows_removed": 0,
+      "rows_retained": 72835,
+      "reason": "A product line may not be removed merely because its appointment/outlet relationship is uncertain."
+    },
+    {
+      "dataset": "outlets",
+      "issue": "No cleaning issue identified",
+      "original_row_count": 22,
+      "rows_affected": 0,
+      "action": "Retained complete reference/table copy in processed data",
+      "rows_removed": 0,
+      "rows_retained": 22,
+      "reason": "No verified rule justified removal or imputation."
+    },
+    {
+      "dataset": "stylists",
+      "issue": "No cleaning issue identified",
+      "original_row_count": 176,
+      "rows_affected": 0,
+      "action": "Retained complete reference/table copy in processed data",
+      "rows_removed": 0,
+      "rows_retained": 176,
+      "reason": "No verified rule justified removal or imputation."
+    },
+    {
+      "dataset": "services",
+      "issue": "No cleaning issue identified",
+      "original_row_count": 176,
+      "rows_affected": 0,
+      "action": "Retained complete reference/table copy in processed data",
+      "rows_removed": 0,
+      "rows_retained": 176,
+      "reason": "No verified rule justified removal or imputation."
+    },
+    {
+      "dataset": "experiment_assignments",
+      "issue": "No cleaning issue identified",
+      "original_row_count": 100000,
+      "rows_affected": 0,
+      "action": "Retained complete reference/table copy in processed data",
+      "rows_removed": 0,
+      "rows_retained": 100000,
+      "reason": "No verified rule justified removal or imputation."
+    },
+    {
+      "dataset": "historical_did",
+      "issue": "No cleaning issue identified",
+      "original_row_count": 792,
+      "rows_affected": 0,
+      "action": "Retained complete reference/table copy in processed data",
+      "rows_removed": 0,
+      "rows_retained": 792,
+      "reason": "No verified rule justified removal or imputation."
+    }
+  ]
+}
